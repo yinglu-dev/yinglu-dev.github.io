@@ -39,10 +39,13 @@ set(0);new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto)loop();else cle
 <div class="links"><a href="https://www.linkedin.com/in/ying-lu-yl/">LinkedIn</a><a href="https://github.com/yinglu-dev">GitHub</a><a class="cvl" href="CV_Ying_Lu_Design.pdf">CV</a></div></footer></div><script>
 {let m=null;try{m=sessionStorage.getItem('mode')}catch(e){}
 const home=document.body.dataset.home;
-if(home==='design'&&location.hash==='#engineering'){location.replace('engineering.html')}
+if(home==='engineering'&&location.hash==='#design'){location.replace('design.html')}
 if(home){m=home;try{sessionStorage.setItem('mode',m)}catch(e){}}
+if(!m)m='engineering';
+if(m==='design'){
+ document.querySelectorAll('a.home').forEach(a=>a.href=a.getAttribute('href').replace('index.html','design.html'));
+}
 if(m==='engineering'){
- document.querySelectorAll('a.home').forEach(a=>a.href=a.getAttribute('href').replace('index.html','engineering.html'));
  document.querySelectorAll('a.cvl').forEach(a=>a.href='CV_Ying_Lu_Engineering.pdf');
  const n=document.querySelector('a.nextp');
  if(n&&!home){const o=JSON.parse(n.dataset.eng);n.href=o[0]+'.html';n.querySelector('b').textContent=o[1]+' →'}
