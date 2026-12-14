@@ -1,20 +1,20 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meme Sentiment Classification – Ying Lu</title><meta name="claude:search" content="A designer and developer&#39;s portfolio website with line-art illustrations in teal and coral. Visitors browse illustrated project cards, filter them by area, and open case-study pages with images, role and process. Similar to a design case-study portfolio."><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header class="top"><a class="logo home" href="index.html"><b>Y</b>ing Lu</a><nav><a class="home" href="index.html#work">Work</a><a class="home" href="index.html#about">About</a><a class="cvl" href="CV_Ying_Lu_Design.pdf">CV</a></nav></header>
-<a class="back home" href="index.html#work">← All work</a>
-<section class="phero"><div><h1 class="serif">Meme Sentiment Classification</h1><p class="sum">An NLP project that classifies meme text into humor, sarcasm, and offensive content using a hybrid multi-label model combining DistilBERT, GloVe embeddings, and a bidirectional GRU. Trained on the Memotion Dataset with 5-fold cross-validation, the project explores how text-only methods can capture nuanced sentiment in memes.</p><div class="plinks"><a href="assets/docs/meme-report.pdf" target="_blank" rel="noopener">Report (PDF) ↗</a></div></div><div class="pic art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -14 280 198" role="img" aria-label="Meme Sentiment Classification illustration">
-<defs><filter id="rmeme" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.9"/></filter></defs>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meme Sentiment Classification – Ying Lu</title><meta name="description" content="Can the words alone tell us when a meme is sarcastic? We compared four models on three overlapping labels using text from the Memotion dataset."><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header class="top"><a class="logo home" href="design.html"><b>Y</b>ing Lu</a><nav><a class="home" href="design.html#work">Work</a><a class="home" href="design.html#about">About</a><a class="cvl" href="CV_Ying_Lu_Design.pdf">CV</a></nav></header>
+<a class="back home" href="design.html#work">← All work</a>
+<section class="phero"><div><h1 class="serif">Meme Sentiment Classification</h1><p class="sum">Can the words alone tell us when a meme is sarcastic? We compared four models on three overlapping labels using text from the Memotion dataset.</p><div class="plinks"><a href="assets/docs/meme-report.pdf" target="_blank" rel="noopener">Report (PDF) ↗</a></div></div><div class="pic art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -14 280 198" role="img" aria-label="Meme Sentiment Classification illustration">
+<defs><filter id="rmeme" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.35"/></filter></defs>
 <g class="bg"><path d="M192.5 59.7 Q215.3 78.9 194.6 105.7 Q174.0 132.4 133.6 144.4 Q93.3 156.3 72.7 142.2 Q52.1 128.0 55.8 93.6 Q59.5 59.1 85.2 47.4 Q111.0 35.7 140.4 38.1 Q169.7 40.5 192.5 59.7 Z" fill="#E3F1EE"/></g>
-<g filter="url(#rmeme)" fill="none" stroke="#1d1d1b" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+<g filter="url(#rmeme)" fill="none" stroke="#1d1d1b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
 
-<rect pathLength="1" class="ln" x="30" y="30" width="70" height="80" rx="4" fill="#fff"/><rect pathLength="1" class="ln" x="38" y="38" width="54" height="40" fill="var(--acc)" data-f="1"/>
+<g transform="translate(-6 17)"><rect pathLength="1" class="ln" x="30" y="30" width="70" height="80" rx="4" fill="#fff"/><rect pathLength="1" class="ln" x="38" y="38" width="54" height="40" fill="var(--acc)" data-f="1"/>
 <circle pathLength="1" class="ln" cx="56" cy="56" r="7" fill="#fff"/><circle pathLength="1" class="ln" cx="54" cy="55" r="1" fill="#1d1d1b"/><circle pathLength="1" class="ln" cx="59" cy="55" r="1" fill="#1d1d1b"/><path pathLength="1" class="ln" d="M53 59 Q56 62 59 59"/>
-<path pathLength="1" class="ln" d="M40 88 L90 88 M44 96 L84 96" />
-<path d="M104 70 L134 70" stroke-dasharray="3 4"/><path pathLength="1" class="ln" d="M130 66 L135 70 L130 74"/>
+<path pathLength="1" class="ln" d="M40 88 L88 88 M44 96 L84 96" />
+<path d="M101 93H116V70H134" stroke-dasharray="3 4"/><path pathLength="1" class="ln" d="M130 66 L135 70 L130 74"/>
 <g><circle pathLength="1" class="ln" cx="150" cy="44" r="5" fill="#fff"/><circle pathLength="1" class="ln" cx="150" cy="70" r="5" fill="#fff"/><circle pathLength="1" class="ln" cx="150" cy="96" r="5" fill="#fff"/>
 <circle pathLength="1" class="ln" cx="174" cy="56" r="5" fill="#fff"/><circle pathLength="1" class="ln" cx="174" cy="84" r="5" fill="#fff"/>
 <path pathLength="1" class="ln" d="M155 44 L169 56 M155 70 L169 56 M155 70 L169 84 M155 96 L169 84 M155 44 L169 84 M155 96 L169 56"/></g>
 <rect pathLength="1" class="ln" x="190" y="38" width="40" height="12" rx="6" fill="var(--acc)" data-f="1"/><rect pathLength="1" class="ln" x="190" y="64" width="28" height="12" rx="6" fill="var(--acc2)" data-f="1"/><rect pathLength="1" class="ln" x="190" y="90" width="18" height="12" rx="6" fill="#fff"/>
-<path d="M179 56 L190 44 M179 70 L190 70 M179 84 L190 96" stroke-dasharray="1.5 3"/>
-<path pathLength="1" class="ln" d="M20 140 L225 140"/>
+<path d="M179 56 L190 44 M178 59L190 70M178 81L190 70 M179 84 L190 96" stroke-dasharray="1.5 3"/>
+<path pathLength="1" class="ln" d="M38 102H70"/></g>
 </g></svg></div></section>
 <dl class="facts"><div><dt>Type</dt><dd>School project</dd></div><div><dt>Team</dt><dd>2 people</dd></div><div><dt>Tools</dt><dd>DistilBERT · GloVe · BiGRU</dd></div><div><dt>Year</dt><dd>2024</dd></div></dl>
 <article class="content"><figure class="fig sysf"><div class="row"><div class="it" style="flex:1.500 1 0;aspect-ratio:1.500"><img src="assets/meme/01.png" alt="" loading="lazy"></div></div></figure>
@@ -35,29 +35,7 @@
 <p>The model achieved strong performance across all three sentiment categories, demonstrating the effectiveness of text-only approaches for meme sentiment classification.</p>
 <p>Different model configurations were evaluated to understand the impact of each component.</p>
 <figure class="tbl"><div class="tw"><table class="res"><thead><tr><th>Model</th><th>DistilBERT</th><th>DistilBERT + GloVe</th><th>DistilBERT + cross-validation</th><th class="best">DistilBERT + GloVe + GRU + cross-validation</th></tr></thead><tbody><tr><th>Humour F1</th><td>0.6737</td><td>0.6862</td><td>0.8148</td><td class=best>0.8655</td></tr><tr><th>Sarcasm F1</th><td>0.7340</td><td>0.7176</td><td>0.8391</td><td class=best>0.8767</td></tr><tr><th>Offensive F1</th><td>0.6090</td><td>0.6067</td><td>0.6585</td><td class=best>0.7581</td></tr><tr><th>Average F1</th><td>0.6722</td><td>0.6702</td><td>0.7738</td><td class=best>0.8333</td></tr><tr><th>Eval loss</th><td>0.4070</td><td>0.4015</td><td>0.6788</td><td class=best>0.5807</td></tr></tbody></table></div><figcaption>Performance of the model variants on the Memotion tasks. The full model is highlighted.</figcaption></figure>
-<p>The final model achieved the best performance, suggesting that combining different text representations improves the model’s ability to capture meme sentiment.</p></article>
-<nav class="next" aria-label="Next project"><a class="home" href="index.html#work">← All work</a><a class="nextp" data-eng='[&quot;lactation&quot;, &quot;Lactation Room Service&quot;]' href="tarot.html" style="text-align:right">Next project<b>Daily Tarot →</b></a></nav>
+<p>The highest average F1 was 0.8333. The DistilBERT model with cross-validation reached 0.7738. Because the final configuration adds both GloVe and a GRU, this comparison cannot isolate the contribution of either component.</p></article>
+<nav class="next" aria-label="Next project"><a class="home" href="design.html#work">← All work</a><a class="nextp" data-engineering="confidance" data-label="ConfiDance" href="tarot.html" style="text-align:right">Next project<b>Daily Tarot →</b></a></nav>
 <footer><div class="big serif">Let’s talk.<br><a href="mailto:yinglu272@gmail.com">yinglu272@gmail.com</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/ying-lu-yl/">LinkedIn</a><a href="https://github.com/yinglu-dev">GitHub</a><a class="cvl" href="CV_Ying_Lu_Design.pdf">CV</a></div></footer></div><script>
-{let m=null;try{m=sessionStorage.getItem('mode')}catch(e){}
-const home=document.body.dataset.home;
-if(home==='engineering'&&location.hash==='#design'){location.replace('design.html')}
-if(home){m=home;try{sessionStorage.setItem('mode',m)}catch(e){}}
-if(!m)m='engineering';
-if(m==='design'){
- document.querySelectorAll('a.home').forEach(a=>a.href=a.getAttribute('href').replace('index.html','design.html'));
-}
-if(m==='engineering'){
- document.querySelectorAll('a.cvl').forEach(a=>a.href='CV_Ying_Lu_Engineering.pdf');
- const n=document.querySelector('a.nextp');
- if(n&&!home){const o=JSON.parse(n.dataset.eng);n.href=o[0]+'.html';n.querySelector('b').textContent=o[1]+' →'}
-}}
-</script><script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.art').forEach(a=>{const r=a.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)a.classList.add('on');else io.observe(a)});
-document.querySelectorAll('.fig .it img,.cd .ci img').forEach(i=>i.onclick=()=>{const d=document.createElement('div');d.className='lb';d.innerHTML='<img alt="">';d.firstChild.src=i.currentSrc||i.src;d.onclick=()=>d.remove();document.body.appendChild(d);const k=e=>{if(e.key==='Escape'){d.remove();removeEventListener('keydown',k)}};addEventListener('keydown',k)});
-document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- const f=b.dataset.f;document.querySelectorAll('[data-cat]').forEach(c=>c.classList.toggle('hide',f!=='all'&&!c.dataset.cat.split(' ').includes(f)));
-});
-</script></body></html>
+<div class="links"><a href="https://www.linkedin.com/in/ying-lu-yl/">LinkedIn</a><a href="https://github.com/yinglu-dev">GitHub</a><a class="cvl" href="CV_Ying_Lu_Design.pdf">CV</a></div></footer></div><script src="site.js"></script></body></html>
