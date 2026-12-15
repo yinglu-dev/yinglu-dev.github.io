@@ -17,26 +17,8 @@
   }
   if (home) {
     const buttons = all('.filters button')
-    const filter = (button, update) => {
-      const key = button.dataset.f
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)))
-      all('[data-cat]').forEach(card => {
-        card.hidden = key !== 'all' && !card.dataset.cat.split(' ').includes(key)
-        if (card.hidden) $('video',card)?.pause()
-      })
-      $('#archive').hidden = !$('.mcard:not([hidden])')
-      document.body.classList.toggle('filtered', key !== 'all')
-      if (update) {
-        key === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', key)
-        url.hash = 'work'
-        try { history.replaceState(null, '', url) } catch {}
-      }
-    }
-    buttons.forEach(b => b.onclick = () => filter(b,true))
-    filter(buttons.find(b => b.dataset.f === url.searchParams.get('filter')) || buttons[0], false)
-
     // The preview button is a sibling of the project link, including on touch screens.
-    all('.sample').forEach(sample => {
+    const addPreview = sample => {
       const card = sample.closest('.card')
       const box = document.createElement('div')
       box.className = 'tile' + (card.classList.contains('big') ? ' featured' : '')
@@ -73,7 +55,83 @@
       }
       box.onpointerleave = () => { if (hovered) { hovered = false; show() } }
       show()
-    })
+    }
+    all('.sample').forEach(addPreview)
+    const grid = $('.grid')
+    const more = $('#archive .more')
+    const archive = all('.mcard',more)
+    const projects = all('[data-cat]')
+    const total = document.createElement('span')
+    total.className = 'result-count'
+    total.setAttribute('role','status')
+    $('.filters').append(total)
+    const tablet = matchMedia('(max-width:860px)')
+    const updateLead = () => {
+      const first = $('.lead,.odd-lead',grid)
+      if(first) first.classList.toggle('wide',first.classList.contains(tablet.matches?'odd-lead':'lead'))
+    }
+    tablet.addEventListener('change',updateLead)
+    const filter = (button, update) => {
+      const key = button.dataset.f
+      const filtered = key !== 'all'
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)))
+      // Keep one copy of each link and illustration, including its preview state.
+      archive.forEach(card => {
+        if (filtered === card.classList.contains('card')) return
+        const art = card.firstElementChild
+        art.classList.toggle('ph', !filtered)
+        art.classList.toggle('art', filtered)
+        card.classList.toggle('mcard', !filtered)
+        card.classList.toggle('card', filtered)
+        if (filtered) {
+          const details = $('.details',card).content.cloneNode(true)
+          const sample = $('.sample',details)
+          if (sample) art.append(sample)
+          card.append(details)
+          grid.append(card)
+          if (sample) addPreview(sample)
+        } else {
+          const tile = card.closest('.tile')
+          $('video',art)?.pause()
+          $('.sample',art)?.remove()
+          $('.txt',card).remove()
+          tile?.remove()
+          more.append(card)
+        }
+      })
+      const results = []
+      projects.forEach(card => {
+        const cell = card.closest('.tile') || card
+        const hide = filtered && !card.dataset.cat.split(' ').includes(key)
+        cell.hidden = hide
+        cell.classList.remove('lead','pair','warm','odd-lead','wide')
+        if (hide) {
+          const pin = $('button[aria-pressed=true]',cell)
+          if (pin) pin.click()
+          $('video',card)?.pause()
+        } else if (filtered) results.push(cell)
+      })
+      const count = results.length
+      results.forEach((cell,i) => {
+        // Avoid a single undersized card left over at the end of the grid.
+        cell.classList.toggle('lead', count%3===1 && count>4 && i===0)
+        cell.classList.toggle('odd-lead', count%2===1 && i===0)
+        cell.classList.toggle('pair', count===4 || (count%3===2 && i<2))
+        cell.classList.toggle('warm', i%4===1 || i%4===2)
+      })
+      updateLead()
+      total.textContent = filtered ? count + (count===1?' project':' projects') : ''
+      $('#archive').hidden = filtered
+      document.body.classList.toggle('filtered',filtered)
+      if (update) {
+        key === 'all' ? url.searchParams.delete('filter') : url.searchParams.set('filter', key)
+        url.hash = 'work'
+        try { history.replaceState(null, '', url) } catch {}
+      }
+    }
+    buttons.forEach(b => b.onclick = () => filter(b,true))
+    filter(buttons.find(b => b.dataset.f === url.searchParams.get('filter')) || buttons[0], false)
+
   }
   const visible = new IntersectionObserver(entries => entries.forEach(({target,isIntersecting}) => {
     if (target.tagName === 'VIDEO') {

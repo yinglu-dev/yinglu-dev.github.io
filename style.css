@@ -929,8 +929,7 @@ h2.sec{margin:72px 0 20px}
 .more{gap:28px 20px}
 .mcard .ph{border:1px solid var(--rule)}
 .mcard:hover h3{color:var(--accent-ink);text-decoration:underline}
-.filtered #archive h2{display:none}
-.filtered .more{margin-top:24px}
+
 .art .ln,.ph .ln{stroke-dashoffset:0}
 .art [data-f],.ph [data-f]{fill-opacity:1}
 .art.on .ln,.ph.on .ln{animation:none}
@@ -962,7 +961,7 @@ footer .big a{color:var(--accent-ink);overflow-wrap:anywhere}
 .plot span{position:absolute;left:50%;transform:translateX(-50%);background:#edf8f4;padding:5px;font-size:13px;color:#24534a}
 .plot span+span{bottom:0}
 .plot i{position:absolute;background:var(--acc2);width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #f06a4a33}
-@media(min-width:861px){.filtered .tile:only-child{grid-column:span 3}}
+
 @media(max-width:860px){
  .tile{grid-column:span 3}
  .hero{margin:36px 0;gap:22px}
@@ -1012,4 +1011,43 @@ footer .big a{color:var(--accent-ink);overflow-wrap:anywhere}
  .card .art .plate{padding:24px 0 0}
  .phero .pic svg{max-height:230px}
  .filters button{min-height:40px}
+}
+
+/* Category views share one grid. The archive keeps its compact form on All. */
+.result-count{margin-left:auto;align-self:center;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.result-count:empty,.filtered .grid .card>h3,.filtered .grid .card>span{display:none}
+.filtered .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+.filtered .grid>*{min-width:0;grid-column:span 2}
+.filtered .grid .card{display:flex;flex-direction:column}
+.filtered .grid .art{aspect-ratio:1.55;flex:none;background:linear-gradient(148deg,#f3faf6,#eaf5f1)}
+.filtered .grid .warm .art{background:linear-gradient(135deg,#fff7ed,#faede5)}
+.filtered .grid .art svg{padding:18px 12px 4px}
+.filtered .grid .txt{display:flex;flex-direction:column;flex:1;padding:20px}
+.filtered .grid h3{font-size:clamp(18px,1.5vw,21px);text-wrap:balance}
+.filtered .grid .yr{flex:none}
+.filtered .grid p{margin:8px 0 16px}
+.filtered .grid .tags{margin-top:auto}
+@media(min-width:861px){
+ .filtered .grid>.pair{grid-column:span 3}
+ .filtered .grid>.pair .art{aspect-ratio:1.85}
+ .filtered .grid>.pair h3{font-size:22px}
+}
+@media(min-width:601px) and (max-width:860px){
+ .filtered .grid>*{grid-column:span 3}
+}
+@media(min-width:601px){
+ .filtered .grid>.wide{grid-column:1/-1}
+ .filtered .grid .wide .card{display:grid;grid-template-columns:46% 1fr}
+ .filtered .grid .wide .art{aspect-ratio:auto;min-height:clamp(240px,23vw,300px)}
+ .filtered .grid .wide .txt{align-self:center;padding:clamp(24px,3vw,46px)}
+ .filtered .grid .wide h3{font-size:clamp(22px,2.4vw,32px)}
+ .filtered .grid .wide p{font-size:15px;margin:12px 0 20px;max-width:46ch}
+ .filtered .grid .wide button{right:calc(54% + 12px)}
+}
+@media(max-width:860px){.filtered .grid{gap:18px}}
+@media(max-width:600px){
+ .filtered .grid>*{grid-column:span 6}
+ .filtered .grid .txt{padding:18px}
+ .filtered .grid .art svg{padding:28px 8px 0}
+ .result-count{display:none}
 }
